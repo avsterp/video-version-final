@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: comicstoreguy-video-maker
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python generate_sample_music.py
+    startCommand: gunicorn app:app --timeout 300
